@@ -1,11 +1,11 @@
-function App() {
+import { VoteForm } from "./components/VoteForm";
+
+export const App = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-950 text-white">
-      <h1 className="text-4xl font-bold">
-        Voting Blockchain App
-      </h1>
-    </div>
+    <main className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <VoteForm />
+    </main>
   );
-}
+};
 
 export default App;
