@@ -11,6 +11,7 @@ The goal is to explore how blockchain can provide security, transparency, and ta
 - **Block-Based Storage**: Valid votes are grouped into blocks and linked via cryptographic hashes.
 - **Tamper Detection**: The chain can be validated to detect any alteration in the vote history.
 - **Simple UI**: React-based frontend allows users to generate key pairs, sign votes, and view blockchain data.
+- **Blockchain Visualizer**: Interactive page to view all blocks, transactions, and vote details.
 - **One Vote Per Public Key**: Ensures each voter can cast only a single vote.
 
 ## Technologies
@@ -27,6 +28,7 @@ The goal is to explore how blockchain can provide security, transparency, and ta
 - Blockchain grows with each validated vote  
 - Duplicate vote prevention: Implemented
 - Blockchain persistence: Implemented
+- Blockchain visualization: Implemented
 
 ## How to Use
 
@@ -39,5 +41,4 @@ The goal is to explore how blockchain can provide security, transparency, and ta
 
 ## Planned Improvements
 
-- Enhance blockchain visualization
 - Add unit tests and error handling
