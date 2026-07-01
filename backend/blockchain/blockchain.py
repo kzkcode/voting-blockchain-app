@@ -1,7 +1,7 @@
 import time, json, os
 from .block import Block
 
-DATA_FILE = "data/blockchain.json"
+DATA_FILE = "storage/blockchain.json"
 
 
 class Blockchain:
@@ -44,7 +44,7 @@ class Blockchain:
             "chain": [b.to_dict() for b in self.chain],
             "voted_public_keys": list(self.voted_public_keys)
         }
-        os.makedirs("data", exist_ok=True)
+        os.makedirs("storage", exist_ok=True)
         with open(DATA_FILE, "w") as f:
             json.dump(data, f, indent=4)
 

@@ -1,4 +1,4 @@
-import { generateKeyPair } from "../crypto";
+import { generateKeyPair } from "../utils/crypto";
 
 export function useKeys() {
   const saveKeys = () => {

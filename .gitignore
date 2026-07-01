@@ -1,6 +1,6 @@
 .env
 
-/backend/data/*
+/backend/storage/*
 
 __pycache__/
 *.pyc
