@@ -1,30 +1,56 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { BlockchainVisualizer } from "../components/BlockchainVisualizer";
 
-const BlockchainPage: React.FC = () => {
+export default function BlockchainPage() {
   return (
-    <div className="w-full max-w-3xl p-4 mx-auto">
-      <h1 className="text-2xl font-bold text-center mb-4">Blockchain Visualizer</h1>
+    <div className="max-w-7xl mx-auto space-y-8">
+
+      <div>
+        <h1 className="text-4xl font-bold">
+          Blockchain Explorer
+        </h1>
+
+        <p className="text-slate-500 mt-2">
+          Inspect every immutable vote stored in the blockchain.
+        </p>
+      </div>
+
       <BlockchainVisualizer />
 
-      <div className="flex justify-center space-x-4 mt-6">
+      <div className="flex gap-4">
+
         <Link
           to="/"
-          className="block w-[200px] py-2 bg-blue-500 text-white text-center rounded hover:bg-blue-600"
+          className="
+            px-6
+            py-3
+            rounded-2xl
+            bg-blue-600
+            text-white
+            hover:bg-blue-700
+            transition
+          "
         >
-          Back to Home
+          Back to Voting
         </Link>
 
         <Link
           to="/results"
-          className="block w-[200px] py-2 bg-orange-500 text-white text-center rounded hover:bg-orange-600"
+          className="
+            px-6
+            py-3
+            rounded-2xl
+            bg-orange-500
+            text-white
+            hover:bg-orange-600
+            transition
+          "
         >
           View Results
         </Link>
+
       </div>
+
     </div>
   );
-};
-
-export default BlockchainPage;
+}
