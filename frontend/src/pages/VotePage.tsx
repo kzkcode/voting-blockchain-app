@@ -2,8 +2,10 @@ import { VoteForm } from "../components/VoteForm";
 
 export const App = () => {
   return (
-    <main className="min-h-screen bg-gray-50 flex items-center justify-center">
-      <VoteForm />
+    <main className="min-h-screen bg-gray-50">
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        <VoteForm />
+      </div>
     </main>
   );
 };

@@ -17,18 +17,19 @@ export default function BlockchainPage() {
 
       <BlockchainVisualizer />
 
-      <div className="flex gap-4">
+      <div className="flex justify-center gap-4 mt-10 max-w-xl mx-auto">
 
         <Link
           to="/"
           className="
-            px-6
-            py-3
-            rounded-2xl
-            bg-blue-600
-            text-white
+            flex-1
+            h-12
+            flex items-center justify-center
+            rounded-xl
+            bg-blue-600 text-white
             hover:bg-blue-700
             transition
+            font-semibold
           "
         >
           Back to Voting
@@ -37,13 +38,14 @@ export default function BlockchainPage() {
         <Link
           to="/results"
           className="
-            px-6
-            py-3
-            rounded-2xl
-            bg-orange-500
-            text-white
+            flex-1
+            h-12
+            flex items-center justify-center
+            rounded-xl
+            bg-orange-500 text-white
             hover:bg-orange-600
             transition
+            font-semibold
           "
         >
           View Results

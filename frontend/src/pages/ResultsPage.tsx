@@ -8,7 +8,8 @@ import ResultsChart, {
 export default function ResultsPage() {
   const [results, setResults] = useState<ResultItem[]>([]);
 
-  const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+  const BACKEND_URL =
+    import.meta.env.VITE_BACKEND_URL;
 
   useEffect(() => {
     const fetchResults = async () => {
@@ -61,7 +62,7 @@ export default function ResultsPage() {
           Voting Results
         </h1>
 
-        <p className="text-slate-500 mt-2">
+        <p className="mt-3 text-slate-500">
           Real-time analytics powered by a
           custom blockchain implementation.
         </p>
@@ -71,7 +72,16 @@ export default function ResultsPage() {
 
       <div className="grid md:grid-cols-3 gap-6">
 
-        <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+        <div
+          className="
+            bg-white
+            p-6
+            rounded-3xl
+            shadow-sm
+            border
+            border-slate-200
+          "
+        >
           <p className="text-slate-500">
             Total Votes
           </p>
@@ -81,17 +91,35 @@ export default function ResultsPage() {
           </h2>
         </div>
 
-        <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+        <div
+          className="
+            bg-white
+            p-6
+            rounded-3xl
+            shadow-sm
+            border
+            border-slate-200
+          "
+        >
           <p className="text-slate-500">
             Leading Language
           </p>
 
           <h2 className="text-3xl font-bold mt-2">
-            🏆 {winner?.name ?? "-"}
+            {winner?.name ?? "-"}
           </h2>
         </div>
 
-        <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
+        <div
+          className="
+            bg-white
+            p-6
+            rounded-3xl
+            shadow-sm
+            border
+            border-slate-200
+          "
+        >
           <p className="text-slate-500">
             Candidates
           </p>
@@ -109,8 +137,16 @@ export default function ResultsPage() {
 
       {/* Ranking */}
 
-      <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200">
-
+      <div
+        className="
+          bg-white
+          p-8
+          rounded-3xl
+          shadow-sm
+          border
+          border-slate-200
+        "
+      >
         <h2 className="text-2xl font-bold mb-6">
           Language Ranking
         </h2>
@@ -131,12 +167,24 @@ export default function ResultsPage() {
                 transition
               "
             >
-              <span className="font-medium">
-                {index === 0 && "🥇 "}
-                {index === 1 && "🥈 "}
-                {index === 2 && "🥉 "}
-                {item.name}
-              </span>
+              <div className="flex items-center gap-4">
+
+                <span
+                  className="
+                    w-8
+                    text-center
+                    text-slate-400
+                    font-semibold
+                  "
+                >
+                  {index + 1}
+                </span>
+
+                <span className="font-medium">
+                  {item.name}
+                </span>
+
+              </div>
 
               <span className="font-bold">
                 {item.votes} votes
@@ -150,18 +198,31 @@ export default function ResultsPage() {
 
       {/* Buttons */}
 
-      <div className="flex gap-4">
+      <div
+        className="
+          flex
+          flex-col
+          md:flex-row
+          gap-4
+          max-w-xl
+          mx-auto
+        "
+      >
 
         <Link
           to="/"
           className="
-            px-6
-            py-3
+            flex-1
+            h-12
+            flex
+            items-center
+            justify-center
             rounded-2xl
             bg-blue-600
             text-white
             hover:bg-blue-700
             transition
+            font-semibold
           "
         >
           Back to Voting
@@ -170,16 +231,20 @@ export default function ResultsPage() {
         <Link
           to="/blockchain"
           className="
-            px-6
-            py-3
+            flex-1
+            h-12
+            flex
+            items-center
+            justify-center
             rounded-2xl
             bg-emerald-600
             text-white
             hover:bg-emerald-700
             transition
+            font-semibold
           "
         >
-          Open Blockchain Explorer
+          Blockchain Explorer
         </Link>
 
       </div>
