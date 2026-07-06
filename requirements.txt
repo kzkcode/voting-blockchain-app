@@ -2,3 +2,6 @@ fastapi
 uvicorn
 pydantic
 ecdsa
+sqlalchemy
+psycopg2-binary
+python-dotenv
