@@ -5,3 +5,6 @@ ecdsa
 sqlalchemy
 psycopg2-binary
 python-dotenv
+google-auth
+google-auth-oauthlib
+python-jose[cryptography]
