@@ -22,7 +22,13 @@ export default function GoogleLoginButton() {
 
         const data = await response.json();
 
-        console.log("Backend Response");
+        // JWTを保存
+        localStorage.setItem(
+          "access_token",
+          data.access_token
+        );
+
+        console.log("JWT Saved");
         console.log(data);
       }}
       onError={() => {

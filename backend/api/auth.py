@@ -3,6 +3,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.auth.google import verify_google_token
+from app.auth.jwt import create_access_token
 from app.dependencies import get_db
 from app.models.user import User
 
@@ -48,10 +49,21 @@ def google_login(
         db.commit()
         db.refresh(user)
 
+    access_token = create_access_token(
+        {
+            "user_id": user.id,
+            "email": user.email,
+        }
+    )
+
     # 既存ユーザーまたは新規作成ユーザーを返す
     return {
-        "id": user.id,
-        "email": user.email,
-        "google_id": user.google_id,
-        "has_voted": user.has_voted
+        "access_token": access_token,
+        "token_type": "bearer",
+        "user": {
+            "id": user.id,
+            "email": user.email,
+            "google_id": user.google_id,
+            "has_voted": user.has_voted,
+        }
     }
