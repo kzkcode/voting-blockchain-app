@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from api import vote, chain, user
+from api import vote, chain, user, auth
 
 app = FastAPI()
 
@@ -16,6 +16,7 @@ app.add_middleware(
 app.include_router(vote.router, prefix="/vote")
 app.include_router(chain.router, prefix="/chain")
 app.include_router(user.router, prefix="/users")
+app.include_router(auth.router, prefix="/auth")
 
 
 @app.get("/")
