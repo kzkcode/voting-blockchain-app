@@ -72,6 +72,15 @@ export const VoteForm = () => {
     const { privateKey, publicKey } =
       getKeys();
 
+    const token = localStorage.getItem(
+      "access_token"
+    );
+
+    if (!token) {
+      setStatus("Please login with Google first.");
+      return;
+    }
+
     if (!privateKey || !publicKey || !selected) {
       setStatus(
         "Key pair is missing or no language selected."
@@ -92,6 +101,11 @@ export const VoteForm = () => {
           vote_data: selected,
           voter_public_key: publicKey,
           signature,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         }
       );
 
