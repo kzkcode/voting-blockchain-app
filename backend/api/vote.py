@@ -35,12 +35,12 @@ def submit_vote(
             status_code=400,
             detail="Invalid signature",
         )
-
-    # Check one vote per public key
-    if blockchain.has_voted(vote.voter_public_key):
+    
+    # Check one vote per user
+    if current_user.has_voted:
         raise HTTPException(
-            status_code=400,
-            detail="This public key has already voted",
+            status_code=403,
+            detail="Already voted"
         )
 
     try:
@@ -58,7 +58,13 @@ def submit_vote(
             status_code=400,
             detail=str(e),
         )
+    
+    # Update user status
+    current_user.has_voted = True
 
+    db.commit()
+    db.refresh(current_user)
+    
     return {
         "message": "Vote added to blockchain"
     }
