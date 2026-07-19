@@ -1,8 +1,8 @@
 # BlockVote
 
-A full-stack blockchain voting application that demonstrates secure digital voting through cryptographic signatures, immutable vote storage, and transparent blockchain inspection.
+A full-stack blockchain voting application demonstrating secure digital voting through authenticated users, cryptographic signatures, immutable blockchain storage, and transparent vote inspection.
 
-Built with **React, TypeScript, FastAPI, Docker, and a custom blockchain implementation**, the project focuses on transparency, tamper resistance, and a product-oriented user experience.
+Built with **React, TypeScript, FastAPI, PostgreSQL, Docker, and a custom blockchain implementation**, the project combines modern authentication and blockchain technology to build a transparent electronic voting system.
 
 # Screenshots
 
@@ -22,62 +22,48 @@ Built with **React, TypeScript, FastAPI, Docker, and a custom blockchain impleme
 
 <img src="./screenshots/about.png" width="600">
 
-# Concept
-
-This project explores how blockchain technology can improve transparency and integrity in electronic voting systems.
-
-Rather than relying on centralized vote storage, votes are grouped into cryptographically linked blocks, allowing users to inspect the complete voting history and verify the immutability of recorded data.
-
-The application demonstrates:
-
-- Digital signature verification
-- Public key-based vote identification
-- Immutable blockchain storage
-- Transparent vote inspection
-- Real-time voting analytics
-
 # Features
+
+## Authentication
+
+Google OAuth and JWT are used to authenticate users and protect voting APIs.
+
+- Google account authentication
+- Google ID token verification
+- JWT access token issuance
+- Protected voting API endpoints
+- PostgreSQL user management
 
 ## Secure Voting
 
-The application uses ECDSA digital signatures to ensure vote authenticity.
-
-Features include:
+Votes are digitally signed using ECDSA and verified before being accepted.
 
 - Client-side key generation
 - Digital signature creation
 - Server-side signature verification
-- Public key-based voter identification
+- Public key-based vote verification
 
 ## One Vote Per User
 
-Currently, duplicate voting prevention is implemented using public key tracking and local storage.
+Duplicate voting is prevented on the server side using authenticated user accounts.
 
-Features include:
-
-- One vote per public key
+- One vote per authenticated user
 - Duplicate vote detection
-- Client-side vote state management
-
-Future versions will migrate this mechanism to server-side authentication and database management.
+- Persistent voting status management
 
 ## Blockchain Storage
 
-Votes are stored in a custom blockchain implementation.
-
-Features include:
+Validated votes are stored in a custom blockchain.
 
 - Block-based vote storage
 - SHA-256 hash linking
 - Immutable vote history
-- Blockchain persistence
+- Persistent blockchain storage
 - Chain validation
 
 ## Results Dashboard
 
 The Results page provides real-time voting analytics.
-
-Features include:
 
 - Total vote statistics
 - Candidate rankings
@@ -86,9 +72,7 @@ Features include:
 
 ## Blockchain Explorer
 
-Users can inspect every block and transaction through a dedicated explorer interface.
-
-Features include:
+Every block and vote can be inspected through the Blockchain Explorer.
 
 - Block visualization
 - Transaction inspection
@@ -98,7 +82,7 @@ Features include:
 
 ## About Page
 
-The project includes a dedicated overview page describing the architecture and technology stack.
+Provides an overview of the project architecture and technology stack.
 
 # Tech Stack
 
@@ -108,12 +92,18 @@ The project includes a dedicated overview page describing the architecture and t
 - TypeScript
 - Vite
 - Tailwind CSS
-- Lucide React
 
 ## Backend
 
 - FastAPI
 - Python
+- SQLAlchemy
+- PostgreSQL
+
+## Authentication
+
+- Google OAuth
+- JWT
 
 ## Cryptography
 
@@ -151,19 +141,20 @@ npm run dev
 
 # How It Works
 
-1. The frontend generates an ECDSA key pair for the user.
-2. The user selects a programming language and submits a vote.
-3. The vote is digitally signed on the client side.
-4. FastAPI verifies the signature using the public key.
-5. Valid votes are stored inside a blockchain.
-6. Users can inspect blocks and transactions through the Blockchain Explorer.
+1. Users authenticate with Google OAuth.
+2. FastAPI verifies the Google ID token and issues a JWT.
+3. The frontend generates an ECDSA key pair and signs the selected vote.
+4. FastAPI verifies both the JWT and the digital signature.
+5. The server enforces one vote per authenticated user.
+6. Valid votes are stored in the blockchain.
+7. Users can inspect votes through the Blockchain Explorer and Results Dashboard.
 
 # Future Improvements
 
-- Google OAuth authentication
-- PostgreSQL-based vote management
-- Server-side one-vote enforcement
+- PostgreSQL-based vote history management
+- Store vote records alongside the blockchain
+- Refresh token authentication
 - Production deployment
 - Unit tests
 - Improved error handling
-- Vote history and analytics enhancements
+- Enhanced vote analytics
