@@ -96,7 +96,7 @@ export const VoteForm = () => {
 
     try {
       await axios.post(
-        `${BACKEND_URL}/vote`,
+        `${BACKEND_URL}/vote/`,
         {
           vote_data: selected,
           voter_public_key: publicKey,
