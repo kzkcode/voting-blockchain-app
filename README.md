@@ -154,7 +154,6 @@ npm run dev
 - PostgreSQL-based vote history management
 - Store vote records alongside the blockchain
 - Refresh token authentication
-- Production deployment
 - Unit tests
 - Improved error handling
 - Enhanced vote analytics
