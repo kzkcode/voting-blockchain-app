@@ -29,7 +29,7 @@ export function BlockchainVisualizer() {
     const fetchChain = async () => {
       try {
         const res = await fetch(
-          `${BACKEND_URL}/chain`
+          `${BACKEND_URL}/chain/`
         );
 
         if (!res.ok) {
