@@ -5,19 +5,28 @@ import ResultsChart, {
   type ResultItem,
 } from "../components/ResultsChart";
 
+
 export default function ResultsPage() {
-  const [results, setResults] = useState<ResultItem[]>([]);
+
+  const [results, setResults] =
+    useState<ResultItem[]>([]);
+
 
   const BACKEND_URL =
     import.meta.env.VITE_BACKEND_URL;
 
+
+
   useEffect(() => {
+
     const fetchResults = async () => {
+
       const res = await fetch(
         `${BACKEND_URL}/chain/results`
       );
 
       const json = await res.json();
+
 
       const formatted: ResultItem[] =
         Object.entries(json).map(
@@ -27,151 +36,232 @@ export default function ResultsPage() {
           })
         );
 
+
       setResults(formatted);
+
     };
 
+
     fetchResults();
+
   }, [BACKEND_URL]);
 
+
+
+
   const totalVotes = useMemo(() => {
+
     return results.reduce(
-      (sum, item) => sum + item.votes,
+      (sum, item) =>
+        sum + item.votes,
       0
     );
+
   }, [results]);
+
+
+
 
   const winner = useMemo(() => {
+
     return [...results].sort(
-      (a, b) => b.votes - a.votes
+      (a,b)=>
+        b.votes - a.votes
     )[0];
+
   }, [results]);
+
+
+
 
   const sortedResults = useMemo(() => {
+
     return [...results].sort(
-      (a, b) => b.votes - a.votes
+      (a,b)=>
+        b.votes - a.votes
     );
+
   }, [results]);
 
+
+
+
   return (
-    <div className="max-w-7xl mx-auto space-y-8">
+
+    <div
+      className="
+        w-full
+        space-y-6
+        sm:space-y-8
+      "
+    >
+
+
 
       {/* Header */}
 
       <div>
-        <h1 className="text-4xl font-bold">
+
+        <h1
+          className="
+            text-2xl
+            sm:text-4xl
+            font-bold
+            tracking-tight
+          "
+        >
           Voting Results
         </h1>
 
-        <p className="mt-3 text-slate-500">
+
+        <p
+          className="
+            mt-3
+            text-sm
+            sm:text-base
+            text-slate-500
+            leading-6
+          "
+        >
           Real-time analytics powered by a
           custom blockchain implementation.
         </p>
+
       </div>
+
+
+
+
 
       {/* Stats */}
 
-      <div className="grid md:grid-cols-3 gap-6">
+      <div
+        className="
+          grid
+          grid-cols-1
+          sm:grid-cols-3
+          gap-4
+        "
+      >
 
-        <div
-          className="
-            bg-white
-            p-6
-            rounded-3xl
-            shadow-sm
-            border
-            border-slate-200
-          "
-        >
-          <p className="text-slate-500">
-            Total Votes
-          </p>
+        <StatCard
+          title="Total Votes"
+          value={totalVotes}
+        />
 
-          <h2 className="text-4xl font-bold mt-2">
-            {totalVotes}
-          </h2>
-        </div>
 
-        <div
-          className="
-            bg-white
-            p-6
-            rounded-3xl
-            shadow-sm
-            border
-            border-slate-200
-          "
-        >
-          <p className="text-slate-500">
-            Leading Language
-          </p>
+        <StatCard
+          title="Leading Language"
+          value={winner?.name ?? "-"}
+        />
 
-          <h2 className="text-3xl font-bold mt-2">
-            {winner?.name ?? "-"}
-          </h2>
-        </div>
 
-        <div
-          className="
-            bg-white
-            p-6
-            rounded-3xl
-            shadow-sm
-            border
-            border-slate-200
-          "
-        >
-          <p className="text-slate-500">
-            Candidates
-          </p>
-
-          <h2 className="text-4xl font-bold mt-2">
-            {results.length}
-          </h2>
-        </div>
+        <StatCard
+          title="Candidates"
+          value={results.length}
+        />
 
       </div>
 
+
+
+
+
       {/* Chart */}
 
-      <ResultsChart data={results} />
+      <div
+        className="
+          bg-white
+          rounded-3xl
+          border
+          border-slate-200
+          shadow-sm
+          p-4
+          sm:p-6
+          overflow-x-auto
+        "
+      >
+
+        <ResultsChart
+          data={results}
+        />
+
+      </div>
+
+
+
+
 
       {/* Ranking */}
 
       <div
         className="
           bg-white
-          p-8
           rounded-3xl
-          shadow-sm
           border
           border-slate-200
+          shadow-sm
+          p-4
+          sm:p-6
+          lg:p-8
         "
       >
-        <h2 className="text-2xl font-bold mb-6">
+
+
+        <h2
+          className="
+            text-xl
+            sm:text-2xl
+            font-bold
+            mb-5
+          "
+        >
           Language Ranking
         </h2>
 
-        <div className="space-y-4">
 
-          {sortedResults.map((item, index) => (
+
+        <div
+          className="
+            space-y-3
+          "
+        >
+
+          {sortedResults.map(
+            (item,index)=>(
+
             <div
               key={item.name}
               className="
                 flex
                 justify-between
                 items-center
-                p-4
+                gap-3
+                p-3
+                sm:p-4
                 rounded-2xl
                 bg-slate-50
                 hover:bg-slate-100
                 transition
               "
             >
-              <div className="flex items-center gap-4">
+
+
+
+              <div
+                className="
+                  flex
+                  items-center
+                  gap-3
+                  min-w-0
+                "
+              >
+
 
                 <span
                   className="
-                    w-8
+                    w-6
+                    sm:w-8
                     text-center
                     text-slate-400
                     font-semibold
@@ -180,31 +270,65 @@ export default function ResultsPage() {
                   {index + 1}
                 </span>
 
-                <span className="font-medium">
+
+
+                <span
+                  className="
+                    font-medium
+                    text-sm
+                    sm:text-base
+                    truncate
+                  "
+                >
                   {item.name}
                 </span>
 
+
               </div>
 
-              <span className="font-bold">
+
+
+
+
+              <span
+                className="
+                  font-bold
+                  text-sm
+                  sm:text-base
+                  whitespace-nowrap
+                "
+              >
                 {item.votes} votes
               </span>
+
+
+
             </div>
+
           ))}
+
 
         </div>
 
+
       </div>
 
-      {/* Buttons */}
+
+
+
+
+
+
+      {/* Navigation Buttons */}
 
       <div
         className="
           flex
           flex-col
-          md:flex-row
-          gap-4
-          max-w-xl
+          sm:flex-row
+          gap-3
+          w-full
+          sm:max-w-xl
           mx-auto
         "
       >
@@ -212,36 +336,47 @@ export default function ResultsPage() {
         <Link
           to="/"
           className="
-            flex-1
-            h-12
+            w-full
+            sm:flex-1
+            h-11
+            sm:h-12
             flex
             items-center
             justify-center
             rounded-2xl
             bg-blue-600
             text-white
+            text-sm
+            sm:text-base
+            font-semibold
             hover:bg-blue-700
             transition
-            font-semibold
+            shadow-sm
           "
         >
           Back to Voting
         </Link>
 
+
         <Link
           to="/blockchain"
           className="
-            flex-1
-            h-12
+            w-full
+            sm:flex-1
+            h-11
+            sm:h-12
             flex
             items-center
             justify-center
             rounded-2xl
             bg-emerald-600
             text-white
+            text-sm
+            sm:text-base
+            font-semibold
             hover:bg-emerald-700
             transition
-            font-semibold
+            shadow-sm
           "
         >
           Blockchain Explorer
@@ -249,6 +384,67 @@ export default function ResultsPage() {
 
       </div>
 
+
+
+
     </div>
+
   );
+
+}
+
+
+
+
+
+function StatCard({
+  title,
+  value,
+}:{
+  title:string;
+  value:string|number;
+}) {
+
+
+  return (
+
+    <div
+      className="
+        bg-white
+        rounded-3xl
+        border
+        border-slate-200
+        shadow-sm
+        p-5
+        sm:p-6
+      "
+    >
+
+      <p
+        className="
+          text-sm
+          text-slate-500
+        "
+      >
+        {title}
+      </p>
+
+
+      <h2
+        className="
+          mt-2
+          text-2xl
+          sm:text-4xl
+          font-bold
+          truncate
+        "
+      >
+        {value}
+      </h2>
+
+
+    </div>
+
+  );
+
 }

@@ -33,11 +33,13 @@ export const Sidebar = () => {
   return (
     <aside
       className="
+        hidden
+        md:flex
+
         w-64
         min-h-screen
         bg-slate-900
         text-white
-        flex
         flex-col
         shadow-xl
       "

@@ -147,16 +147,35 @@ export const VoteForm = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8">
+    <div className="w-full max-w-6xl mx-auto space-y-6 md:space-y-8">
 
       {/* Header */}
 
-      <div className="text-center">
-        <h1 className="text-5xl font-bold tracking-tight">
+      <div className="text-center px-2">
+        <h1
+          className="
+            text-2xl
+            sm:text-3xl
+            lg:text-5xl
+            font-bold
+            tracking-tight
+            leading-tight
+          "
+        >
           Programming Language Poll
         </h1>
 
-        <p className="mt-4 text-lg text-slate-500 max-w-2xl mx-auto">
+        <p
+          className="
+            mt-4
+            text-base
+            sm:text-lg
+            text-slate-500
+            max-w-2xl
+            mx-auto
+            leading-7
+          "
+        >
           Cast your vote securely through
           digital signatures and a custom
           blockchain implementation.
@@ -172,16 +191,21 @@ export const VoteForm = () => {
           border
           border-slate-200
           shadow-sm
-          p-10
+          p-4
+          sm:p-6
+          lg:p-10
         "
       >
         <div
           className="
             grid
-            grid-cols-2
+            grid-cols-3
+            sm:grid-cols-3
             md:grid-cols-3
             lg:grid-cols-4
-            gap-5
+            gap-3
+            sm:gap-4
+            md:gap-5
           "
         >
           {languages.map((lang) => (
@@ -189,9 +213,7 @@ export const VoteForm = () => {
               key={lang.name}
               name={lang.name}
               icon={lang.icon}
-              selected={
-                selected === lang.name
-              }
+              selected={selected === lang.name}
               disabled={hasVoted}
               onClick={() =>
                 setSelected((prev) =>
@@ -215,7 +237,8 @@ export const VoteForm = () => {
             border
             border-slate-200
             shadow-sm
-            p-6
+            p-4
+            sm:p-6
             text-center
           "
         >
@@ -223,7 +246,15 @@ export const VoteForm = () => {
             Selected Language
           </p>
 
-          <p className="mt-2 text-2xl font-bold text-blue-600">
+          <p
+            className="
+              mt-2
+              text-xl
+              sm:text-2xl
+              font-bold
+              text-blue-600
+            "
+          >
             {selected}
           </p>
         </div>
@@ -237,6 +268,7 @@ export const VoteForm = () => {
           flex-col
           md:flex-row
           gap-4
+          w-full
           max-w-xl
           mx-auto
         "
@@ -246,8 +278,11 @@ export const VoteForm = () => {
           disabled={!selected || hasVoted}
           className={`
             flex-1
-            h-12
+            h-11
+            sm:h-12
             rounded-2xl
+            text-sm
+            sm:text-base
             font-semibold
             transition-all
             shadow-sm
@@ -265,14 +300,15 @@ export const VoteForm = () => {
         </button>
 
         <button
-          onClick={() =>
-            navigate("/results")
-          }
+          onClick={() => navigate("/results")}
           disabled={!hasVoted}
           className={`
             flex-1
-            h-12
+            h-11
+            sm:h-12
             rounded-2xl
+            text-sm
+            sm:text-base
             font-semibold
             transition-all
 
@@ -297,13 +333,21 @@ export const VoteForm = () => {
             border
             border-slate-200
             shadow-sm
-            p-6
+            p-4
+            sm:p-6
             text-center
+            w-full
             max-w-xl
             mx-auto
           "
         >
-          <p className="text-sm text-slate-600">
+          <p
+            className="
+              text-sm
+              sm:text-base
+              text-slate-600
+            "
+          >
             {status}
           </p>
         </div>

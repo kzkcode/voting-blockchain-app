@@ -18,31 +18,82 @@ export const LanguageCard = ({
       onClick={onClick}
       disabled={disabled}
       className={`
-        flex flex-col items-center
-        p-5
+        flex
+        flex-col
+        items-center
+        justify-center
+
+        p-3
+        md:p-5
+
         rounded-2xl
+
         border
         transition-all
         shadow-sm
 
+        min-h-[90px]
+        md:min-h-[120px]
+
+
         ${
           selected
-            ? "border-blue-500 bg-blue-50 scale-105"
-            : "border-gray-200 bg-white hover:shadow-md hover:border-blue-300"
+            ? `
+              border-blue-500
+              bg-blue-50
+              scale-105
+            `
+            : `
+              border-gray-200
+              bg-white
+              hover:shadow-md
+              hover:border-blue-300
+            `
         }
 
-        ${disabled ? "opacity-50 cursor-not-allowed" : ""}
+
+        ${
+          disabled
+            ? "opacity-50 cursor-not-allowed"
+            : ""
+        }
       `}
     >
+
       <img
         src={icon}
         alt={name}
-        className="w-12 h-12 object-contain mb-3"
+        className="
+          w-8
+          h-8
+
+          md:w-12
+          md:h-12
+
+          object-contain
+
+          mb-2
+          md:mb-3
+        "
       />
 
-      <span className="font-medium">
+
+      <span
+        className="
+          text-xs
+          md:text-sm
+
+          font-medium
+
+          text-center
+
+          leading-tight
+        "
+      >
         {name}
       </span>
+
+
     </button>
   );
 };
