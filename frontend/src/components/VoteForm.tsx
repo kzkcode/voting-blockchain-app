@@ -59,6 +59,7 @@ export const VoteForm = () => {
   const BACKEND_URL =
     import.meta.env.VITE_BACKEND_URL;
 
+
   useEffect(() => {
     const { privateKey, publicKey } =
       getKeys();
@@ -68,33 +69,39 @@ export const VoteForm = () => {
     }
   }, [getKeys, saveKeys]);
 
+
   const handleVote = async () => {
     const { privateKey, publicKey } =
       getKeys();
 
-    const token = localStorage.getItem(
-      "access_token"
-    );
+    const token =
+      localStorage.getItem("access_token");
+
 
     if (!token) {
-      setStatus("Please login with Google first.");
+      setStatus(
+        "Please login with Google first."
+      );
       return;
     }
+
 
     if (!privateKey || !publicKey || !selected) {
       setStatus(
         "Key pair is missing or no language selected."
       );
-
       return;
     }
+
 
     const signature = signMessage(
       privateKey,
       selected
     );
 
+
     try {
+
       await axios.post(
         `${BACKEND_URL}/vote/`,
         {
@@ -103,55 +110,81 @@ export const VoteForm = () => {
           signature,
         },
         {
-          headers: {
-            Authorization: `Bearer ${token}`,
+          headers:{
+            Authorization:`Bearer ${token}`,
           },
         }
       );
 
+
       setStatus(
         "Vote submitted successfully."
       );
+
 
       localStorage.setItem(
         `voted_${publicKey}`,
         "true"
       );
 
+
       setHasVoted(true);
+
 
       setTimeout(() => {
         navigate("/results");
-      }, 1000);
+      },1000);
 
-    } catch (err: unknown) {
-      if (axios.isAxiosError(err)) {
+
+    } catch(err:unknown){
+
+      if(axios.isAxiosError(err)){
         setStatus(
           `Vote failed: ${
             err.response?.data?.detail ||
             err.message
           }`
         );
+      }
 
-      } else if (err instanceof Error) {
+      else if(err instanceof Error){
         setStatus(
           `Vote failed: ${err.message}`
         );
+      }
 
-      } else {
+      else{
         setStatus(
-          "Vote failed (unknown error)."
+          "Vote failed."
         );
       }
+
     }
   };
 
+
   return (
-    <div className="w-full max-w-6xl mx-auto space-y-6 md:space-y-8">
+
+    <div
+      className="
+        w-full
+        max-w-5xl
+        mx-auto
+        space-y-4
+        sm:space-y-6
+      "
+    >
+
 
       {/* Header */}
 
-      <div className="text-center px-2">
+      <div
+        className="
+          text-center
+          px-2
+        "
+      >
+
         <h1
           className="
             text-2xl
@@ -159,30 +192,34 @@ export const VoteForm = () => {
             lg:text-5xl
             font-bold
             tracking-tight
-            leading-tight
           "
         >
           Programming Language Poll
         </h1>
 
+
         <p
           className="
-            mt-4
-            text-base
-            sm:text-lg
+            mt-2
+            text-sm
+            sm:text-base
             text-slate-500
-            max-w-2xl
+            max-w-xl
             mx-auto
-            leading-7
+            leading-6
           "
         >
           Cast your vote securely through
-          digital signatures and a custom
-          blockchain implementation.
+          digital signatures and blockchain.
         </p>
+
+
       </div>
 
-      {/* Main Card */}
+
+
+
+      {/* Languages */}
 
       <div
         className="
@@ -191,45 +228,48 @@ export const VoteForm = () => {
           border
           border-slate-200
           shadow-sm
-          p-4
+          p-3
           sm:p-6
-          lg:p-10
         "
       >
+
         <div
           className="
             grid
             grid-cols-3
-            sm:grid-cols-3
-            md:grid-cols-3
-            lg:grid-cols-4
-            gap-3
+            sm:grid-cols-4
+            gap-2
             sm:gap-4
-            md:gap-5
           "
         >
-          {languages.map((lang) => (
+
+          {languages.map((lang)=>(
             <LanguageCard
               key={lang.name}
               name={lang.name}
               icon={lang.icon}
-              selected={selected === lang.name}
+              selected={
+                selected === lang.name
+              }
               disabled={hasVoted}
-              onClick={() =>
-                setSelected((prev) =>
+              onClick={()=>setSelected(
+                prev =>
                   prev === lang.name
                     ? null
                     : lang.name
-                )
-              }
+              )}
             />
           ))}
+
         </div>
+
       </div>
 
-      {/* Selected Language */}
+
+
 
       {selected && (
+
         <div
           className="
             bg-white
@@ -238,27 +278,37 @@ export const VoteForm = () => {
             border-slate-200
             shadow-sm
             p-4
-            sm:p-6
             text-center
           "
         >
-          <p className="text-sm text-slate-500">
-            Selected Language
-          </p>
 
           <p
             className="
-              mt-2
+              text-xs
+              text-slate-500
+            "
+          >
+            Selected Language
+          </p>
+
+
+          <p
+            className="
+              mt-1
               text-xl
-              sm:text-2xl
               font-bold
               text-blue-600
             "
           >
             {selected}
           </p>
+
         </div>
+
       )}
+
+
+
 
       {/* Buttons */}
 
@@ -266,66 +316,67 @@ export const VoteForm = () => {
         className="
           flex
           flex-col
-          md:flex-row
-          gap-4
-          w-full
+          sm:flex-row
+          gap-3
           max-w-xl
           mx-auto
         "
       >
+
         <button
           onClick={handleVote}
           disabled={!selected || hasVoted}
           className={`
             flex-1
             h-11
-            sm:h-12
             rounded-2xl
             text-sm
-            sm:text-base
             font-semibold
-            transition-all
-            shadow-sm
 
             ${
               !selected || hasVoted
-                ? "bg-gray-200 text-gray-500 cursor-not-allowed"
-                : "bg-blue-600 text-white hover:bg-blue-700"
+              ? "bg-gray-200 text-gray-500"
+              : "bg-blue-600 text-white hover:bg-blue-700"
             }
           `}
         >
-          {hasVoted
+          {
+            hasVoted
             ? "Already Voted"
-            : "Submit Vote"}
+            : "Submit Vote"
+          }
+
         </button>
 
+
         <button
-          onClick={() => navigate("/results")}
+          onClick={()=>navigate("/results")}
           disabled={!hasVoted}
           className={`
             flex-1
             h-11
-            sm:h-12
             rounded-2xl
             text-sm
-            sm:text-base
             font-semibold
-            transition-all
 
             ${
               hasVoted
-                ? "bg-orange-500 text-white hover:bg-orange-600"
-                : "bg-gray-200 text-gray-500 cursor-not-allowed"
+              ? "bg-orange-500 text-white"
+              : "bg-gray-200 text-gray-500"
             }
           `}
         >
           View Results
         </button>
+
+
       </div>
 
-      {/* Status */}
+
+
 
       {status && (
+
         <div
           className="
             bg-white
@@ -334,25 +385,20 @@ export const VoteForm = () => {
             border-slate-200
             shadow-sm
             p-4
-            sm:p-6
             text-center
-            w-full
             max-w-xl
             mx-auto
           "
         >
-          <p
-            className="
-              text-sm
-              sm:text-base
-              text-slate-600
-            "
-          >
+          <p className="text-sm text-slate-600">
             {status}
           </p>
         </div>
+
       )}
 
+
     </div>
+
   );
 };

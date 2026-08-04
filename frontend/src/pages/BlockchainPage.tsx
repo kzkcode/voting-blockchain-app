@@ -3,33 +3,87 @@ import { BlockchainVisualizer } from "../components/BlockchainVisualizer";
 
 export default function BlockchainPage() {
   return (
-    <div className="max-w-7xl mx-auto space-y-8">
-
+    <div
+      className="
+        w-full
+        space-y-5
+        sm:space-y-8
+        pb-24
+      "
+    >
+      {/* Header */}
       <div>
-        <h1 className="text-4xl font-bold">
+        <h1
+          className="
+            text-2xl
+            sm:text-4xl
+            font-bold
+            tracking-tight
+          "
+        >
           Blockchain Explorer
         </h1>
 
-        <p className="text-slate-500 mt-2">
+        <p
+          className="
+            mt-2
+            text-sm
+            sm:text-base
+            text-slate-500
+            leading-6
+          "
+        >
           Inspect every immutable vote stored in the blockchain.
         </p>
       </div>
 
-      <BlockchainVisualizer />
+      {/* Blockchain */}
+      <div
+        className="
+          bg-white
+          rounded-2xl
+          sm:rounded-3xl
+          border
+          border-slate-200
+          shadow-sm
+          p-3
+          sm:p-6
+          overflow-x-auto
+        "
+      >
+        <BlockchainVisualizer />
+      </div>
 
-      <div className="flex justify-center gap-4 mt-10 max-w-xl mx-auto">
-
+      {/* Navigation */}
+      <div
+        className="
+          flex
+          flex-col
+          sm:flex-row
+          justify-center
+          gap-3
+          max-w-xl
+          mx-auto
+        "
+      >
         <Link
           to="/"
           className="
-            flex-1
-            h-12
-            flex items-center justify-center
-            rounded-xl
-            bg-blue-600 text-white
+            w-full
+            sm:flex-1
+            h-11
+            sm:h-12
+            flex
+            items-center
+            justify-center
+            rounded-2xl
+            bg-blue-600
+            text-white
+            text-sm
+            sm:text-base
+            font-semibold
             hover:bg-blue-700
             transition
-            font-semibold
           "
         >
           Back to Voting
@@ -38,21 +92,26 @@ export default function BlockchainPage() {
         <Link
           to="/results"
           className="
-            flex-1
-            h-12
-            flex items-center justify-center
-            rounded-xl
-            bg-orange-500 text-white
+            w-full
+            sm:flex-1
+            h-11
+            sm:h-12
+            flex
+            items-center
+            justify-center
+            rounded-2xl
+            bg-orange-500
+            text-white
+            text-sm
+            sm:text-base
+            font-semibold
             hover:bg-orange-600
             transition
-            font-semibold
           "
         >
           View Results
         </Link>
-
       </div>
-
     </div>
   );
 }

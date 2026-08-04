@@ -22,19 +22,16 @@ export const LanguageCard = ({
         flex-col
         items-center
         justify-center
-
-        p-3
+        p-2
+        sm:p-3
         md:p-5
-
         rounded-2xl
-
         border
         transition-all
         shadow-sm
-
-        min-h-[90px]
+        min-h-[72px]
+        sm:min-h-[85px]
         md:min-h-[120px]
-
 
         ${
           selected
@@ -51,7 +48,6 @@ export const LanguageCard = ({
             `
         }
 
-
         ${
           disabled
             ? "opacity-50 cursor-not-allowed"
@@ -59,41 +55,35 @@ export const LanguageCard = ({
         }
       `}
     >
-
       <img
         src={icon}
         alt={name}
         className="
-          w-8
-          h-8
-
+          w-7
+          h-7
+          sm:w-8
+          sm:h-8
           md:w-12
           md:h-12
-
           object-contain
-
-          mb-2
+          mb-1
+          sm:mb-2
           md:mb-3
         "
       />
 
-
       <span
         className="
-          text-xs
+          text-[11px]
+          sm:text-xs
           md:text-sm
-
           font-medium
-
           text-center
-
           leading-tight
         "
       >
         {name}
       </span>
-
-
     </button>
   );
 };

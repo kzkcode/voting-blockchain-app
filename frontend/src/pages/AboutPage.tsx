@@ -17,60 +17,112 @@ const features = [
   {
     title: "Modern Full-stack Architecture",
     description:
-      "The application is built with React, TypeScript, FastAPI, Docker, and custom cryptographic components.",
+      "Built with React, TypeScript, FastAPI, Docker, and cryptographic components.",
   },
 ];
 
 const futureImprovements = [
-  "Google Authentication",
-  "PostgreSQL integration",
-  "Server-side one-vote enforcement",
-  "Admin dashboard",
-  "Production deployment",
+  "Refresh token authentication",
+  "Unit tests",
+  "Improved error handling",
+  "Enhanced vote analytics",
 ];
 
 const AboutPage = () => {
   return (
-    <div className="max-w-7xl mx-auto space-y-8">
+    <div
+      className="
+        w-full
+        space-y-5
+        sm:space-y-8
+        pb-24
+      "
+    >
       {/* Header */}
       <div>
-        <h1 className="text-4xl font-bold">
+        <h1
+          className="
+            text-2xl
+            sm:text-4xl
+            font-bold
+            tracking-tight
+          "
+        >
           About This Project
         </h1>
 
-        <p className="mt-3 text-slate-500 max-w-3xl">
+        <p
+          className="
+            mt-2
+            text-sm
+            sm:text-base
+            text-slate-500
+            leading-6
+            max-w-3xl
+          "
+        >
           BlockVote is a custom blockchain voting system
           designed to demonstrate digital signatures,
           immutable vote storage, and modern full-stack
-          application development through a product-oriented
-          interface.
+          application development.
         </p>
       </div>
 
       {/* Features */}
       <section>
-        <h2 className="text-2xl font-bold mb-6">
+        <h2
+          className="
+            text-xl
+            sm:text-2xl
+            font-bold
+            mb-4
+          "
+        >
           Features
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div
+          className="
+            grid
+            grid-cols-1
+            md:grid-cols-2
+            gap-4
+            sm:gap-6
+          "
+        >
           {features.map((feature) => (
             <div
               key={feature.title}
               className="
                 bg-white
-                rounded-3xl
+                rounded-2xl
+                sm:rounded-3xl
                 border
                 border-slate-200
-                p-8
+                p-4
+                sm:p-8
                 shadow-sm
               "
             >
-              <h3 className="text-lg font-semibold mb-3">
+              <h3
+                className="
+                  text-base
+                  sm:text-lg
+                  font-semibold
+                  mb-2
+                "
+              >
                 {feature.title}
               </h3>
 
-              <p className="text-slate-600 leading-7">
+              <p
+                className="
+                  text-sm
+                  sm:text-base
+                  text-slate-600
+                  leading-6
+                "
+              >
                 {feature.description}
               </p>
             </div>
@@ -82,54 +134,61 @@ const AboutPage = () => {
       <section
         className="
           bg-white
-          rounded-3xl
+          rounded-2xl
+          sm:rounded-3xl
           border
           border-slate-200
-          p-8
+          p-4
+          sm:p-8
           shadow-sm
         "
       >
-        <h2 className="text-2xl font-bold mb-8">
+        <h2
+          className="
+            text-xl
+            sm:text-2xl
+            font-bold
+            mb-5
+          "
+        >
           Tech Stack
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          <div>
-            <h3 className="font-semibold mb-3">
-              Frontend
-            </h3>
+        <div
+          className="
+            grid
+            grid-cols-3
+            gap-3
+            sm:gap-8
+          "
+        >
+          <TechColumn
+            title="Frontend"
+            items={[
+              "React",
+              "TypeScript",
+              "Tailwind",
+              "Vite",
+            ]}
+          />
 
-            <ul className="space-y-2 text-slate-600">
-              <li>React</li>
-              <li>TypeScript</li>
-              <li>Tailwind CSS</li>
-              <li>Vite</li>
-            </ul>
-          </div>
+          <TechColumn
+            title="Backend"
+            items={[
+              "FastAPI",
+              "Docker",
+              "REST API",
+            ]}
+          />
 
-          <div>
-            <h3 className="font-semibold mb-3">
-              Backend
-            </h3>
-
-            <ul className="space-y-2 text-slate-600">
-              <li>FastAPI</li>
-              <li>Docker</li>
-              <li>REST API</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-semibold mb-3">
-              Security
-            </h3>
-
-            <ul className="space-y-2 text-slate-600">
-              <li>ECDSA Digital Signatures</li>
-              <li>SHA-256 Hashing</li>
-              <li>Custom Blockchain Logic</li>
-            </ul>
-          </div>
+          <TechColumn
+            title="Security"
+            items={[
+              "ECDSA",
+              "SHA-256",
+              "Blockchain",
+            ]}
+          />
         </div>
       </section>
 
@@ -137,21 +196,37 @@ const AboutPage = () => {
       <section
         className="
           bg-white
-          rounded-3xl
+          rounded-2xl
+          sm:rounded-3xl
           border
           border-slate-200
-          p-8
+          p-4
+          sm:p-8
           shadow-sm
         "
       >
-        <h2 className="text-2xl font-bold mb-6">
+        <h2
+          className="
+            text-xl
+            sm:text-2xl
+            font-bold
+            mb-4
+          "
+        >
           Future Improvements
         </h2>
 
-        <ul className="space-y-3 text-slate-600">
+        <ul
+          className="
+            space-y-2
+            text-sm
+            sm:text-base
+            text-slate-600
+          "
+        >
           {futureImprovements.map((item) => (
             <li key={item}>
-              {item}
+              • {item}
             </li>
           ))}
         </ul>
@@ -159,5 +234,43 @@ const AboutPage = () => {
     </div>
   );
 };
+
+function TechColumn({
+  title,
+  items,
+}: {
+  title: string;
+  items: string[];
+}) {
+  return (
+    <div>
+      <h3
+        className="
+          font-semibold
+          text-sm
+          sm:text-base
+          mb-2
+        "
+      >
+        {title}
+      </h3>
+
+      <ul
+        className="
+          space-y-1
+          text-xs
+          sm:text-sm
+          text-slate-600
+        "
+      >
+        {items.map((item) => (
+          <li key={item}>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default AboutPage;

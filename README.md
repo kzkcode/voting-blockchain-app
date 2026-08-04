@@ -55,11 +55,11 @@ Duplicate voting is prevented on the server side using authenticated user accoun
 
 Validated votes are stored in a PostgreSQL-backed custom blockchain implementation.
 
-- Block-based vote storage
-- SHA-256 hash linking
-- Vote history management
 - PostgreSQL-backed blockchain persistence
-- Immutable block records
+- Block-based vote storage
+- Vote history management
+- SHA-256 hash linking
+- Hash-linked block records
 
 ## Results Dashboard
 

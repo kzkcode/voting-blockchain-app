@@ -19,37 +19,28 @@ interface Block {
 export function BlockchainVisualizer() {
   const [chain, setChain] = useState<Block[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] =
-    useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const BACKEND_URL =
-    import.meta.env.VITE_BACKEND_URL;
+  const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
   useEffect(() => {
     const fetchChain = async () => {
       try {
-        const res = await fetch(
-          `${BACKEND_URL}/chain/`
-        );
+        const res = await fetch(`${BACKEND_URL}/chain/`);
 
         if (!res.ok) {
-          throw new Error(
-            "Failed to fetch blockchain"
-          );
+          throw new Error("Failed to fetch blockchain");
         }
 
-        const data: Block[] =
-          await res.json();
+        const data: Block[] = await res.json();
 
         setChain(data);
-
       } catch (err) {
-        if (err instanceof Error) {
-          setError(err.message);
-        } else {
-          setError("Unknown error");
-        }
-
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Unknown error"
+        );
       } finally {
         setLoading(false);
       }
@@ -60,17 +51,13 @@ export function BlockchainVisualizer() {
 
   if (loading) {
     return (
-      <div
-        className="
-          bg-white
-          rounded-3xl
-          border
-          border-slate-200
-          p-8
-          shadow-sm
-          text-slate-500
-        "
-      >
+      <div className="
+        bg-white
+        rounded-2xl
+        border
+        p-5
+        text-slate-500
+      ">
         Loading blockchain data...
       </div>
     );
@@ -78,277 +65,217 @@ export function BlockchainVisualizer() {
 
   if (error) {
     return (
-      <div
-        className="
-          bg-red-50
-          border
-          border-red-200
-          text-red-600
-          rounded-3xl
-          p-8
-        "
-      >
+      <div className="
+        bg-red-50
+        border
+        border-red-200
+        text-red-600
+        rounded-2xl
+        p-5
+      ">
         Error: {error}
       </div>
     );
   }
 
   return (
-    <div className="space-y-8">
-
+    <div className="space-y-5 sm:space-y-8">
       {chain.map((block, index) => (
         <div key={block.index}>
-
-          <div
-            className="
-              bg-white
-              rounded-3xl
-              p-8
-              shadow-sm
-              border
-              border-slate-200
-            "
-          >
-
-            {/* Block Header */}
-
-            <div
-              className="
-                flex
-                justify-between
-                items-center
-                mb-8
-              "
-            >
-              <h2 className="text-2xl font-bold">
+          <div className="
+            bg-white
+            rounded-2xl
+            sm:rounded-3xl
+            p-4
+            sm:p-8
+            shadow-sm
+            border
+            border-slate-200
+          ">
+            {/* Header */}
+            <div className="
+              flex
+              justify-between
+              items-center
+              mb-5
+              sm:mb-8
+              gap-3
+            ">
+              <h2 className="
+                text-xl
+                sm:text-2xl
+                font-bold
+              ">
                 Block #{block.index}
               </h2>
 
               {block.index === 0 && (
-                <span
-                  className="
-                    flex
-                    items-center
-                    gap-2
-                    bg-blue-50
-                    text-blue-700
-                    px-3
-                    py-1
-                    rounded-full
-                    text-sm
-                    border
-                    border-blue-100
-                  "
-                >
-                  <ShieldCheck size={14} />
-
-                  Genesis Block
+                <span className="
+                  flex
+                  items-center
+                  gap-1
+                  bg-blue-50
+                  text-blue-700
+                  px-2
+                  py-1
+                  rounded-full
+                  text-xs
+                  border
+                  border-blue-100
+                ">
+                  <ShieldCheck size={13} />
+                  Genesis
                 </span>
               )}
             </div>
 
             {/* Block Info */}
-
-            <div
-              className="
-                grid
-                md:grid-cols-2
-                gap-6
-                text-sm
-              "
-            >
-
-              <div>
-                <p className="text-slate-500 mb-1">
-                  Timestamp
-                </p>
-
-                <p className="font-medium">
-                  {new Date(
+            <div className="
+              grid
+              grid-cols-1
+              sm:grid-cols-2
+              gap-4
+              text-sm
+            ">
+              <InfoItem
+                label="Timestamp"
+                value={
+                  new Date(
                     block.timestamp * 1000
-                  ).toLocaleString()}
-                </p>
-              </div>
+                  ).toLocaleString()
+                }
+              />
 
-              <div>
-                <p className="text-slate-500 mb-1">
-                  Nonce
-                </p>
+              <InfoItem
+                label="Nonce"
+                value={block.nonce}
+              />
 
-                <p className="font-medium">
-                  {block.nonce}
-                </p>
-              </div>
+              <InfoItem
+                label="Hash"
+                mono
+                value={`${block.hash.slice(0, 12)}...${block.hash.slice(-12)}`}
+              />
 
-              <div>
-                <p className="text-slate-500 mb-1">
-                  Hash
-                </p>
-
-                <p className="font-mono text-xs">
-                  {block.hash.slice(0, 16)}
-                  ...
-                  {block.hash.slice(-16)}
-                </p>
-              </div>
-
-              <div>
-                <p className="text-slate-500 mb-1">
-                  Previous Hash
-                </p>
-
-                <p className="font-mono text-xs">
-                  {block.index === 0
+              <InfoItem
+                label="Previous Hash"
+                mono
+                value={
+                  block.index === 0
                     ? block.previous_hash
-                    : `${block.previous_hash.slice(
-                        0,
-                        16
-                      )}...${block.previous_hash.slice(
-                        -16
-                      )}`}
-                </p>
-              </div>
-
+                    : `${block.previous_hash.slice(0, 12)}...${block.previous_hash.slice(-12)}`
+                }
+              />
             </div>
 
             {/* Transactions */}
-
-            <div className="mt-10">
-
-              <h3 className="text-xl font-bold mb-6">
+            <div className="mt-6 sm:mt-10">
+              <h3 className="
+                text-lg
+                sm:text-xl
+                font-bold
+                mb-4
+              ">
                 Transactions
               </h3>
 
               {block.votes.length === 0 ? (
-                <div
-                  className="
-                    bg-slate-50
-                    p-5
-                    rounded-2xl
-                    text-slate-500
-                  "
-                >
+                <div className="
+                  bg-slate-50
+                  p-4
+                  rounded-xl
+                  text-sm
+                  text-slate-500
+                ">
                   No votes in this block.
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="space-y-3">
+                  {block.votes.map((vote, i) => (
+                    <div
+                      key={i}
+                      className="
+                        bg-slate-50
+                        rounded-xl
+                        p-4
+                        border
+                        border-slate-100
+                        space-y-3
+                      "
+                    >
+                      <InfoItem
+                        label="Vote"
+                        value={vote.vote}
+                      />
 
-                  {block.votes.map(
-                    (vote, i) => (
-                      <div
-                        key={i}
-                        className="
-                          bg-slate-50
-                          rounded-2xl
-                          p-5
-                          border
-                          border-slate-100
-                          space-y-4
-                        "
-                      >
+                      <InfoItem
+                        label="Voter"
+                        mono
+                        value={`${vote.voter.slice(0, 10)}...${vote.voter.slice(-10)}`}
+                      />
 
-                        <div>
-                          <p
-                            className="
-                              text-xs
-                              text-slate-500
-                            "
-                          >
-                            Vote
-                          </p>
-
-                          <p
-                            className="
-                              mt-1
-                              font-semibold
-                            "
-                          >
-                            {vote.vote}
-                          </p>
-                        </div>
-
-                        <div>
-                          <p
-                            className="
-                              text-xs
-                              text-slate-500
-                            "
-                          >
-                            Voter
-                          </p>
-
-                          <p
-                            className="
-                              mt-1
-                              font-mono
-                              text-xs
-                            "
-                          >
-                            {vote.voter.slice(
-                              0,
-                              12
-                            )}
-                            ...
-                            {vote.voter.slice(
-                              -12
-                            )}
-                          </p>
-                        </div>
-
-                        <div>
-                          <p
-                            className="
-                              text-xs
-                              text-slate-500
-                            "
-                          >
-                            Signature
-                          </p>
-
-                          <p
-                            className="
-                              mt-1
-                              font-mono
-                              text-xs
-                            "
-                          >
-                            {vote.signature.slice(
-                              0,
-                              20
-                            )}
-                            ...
-                          </p>
-                        </div>
-
-                      </div>
-                    )
-                  )}
-
+                      <InfoItem
+                        label="Signature"
+                        mono
+                        value={`${vote.signature.slice(0, 16)}...`}
+                      />
+                    </div>
+                  ))}
                 </div>
               )}
-
             </div>
-
           </div>
 
-          {/* Connection Line */}
-
           {index !== chain.length - 1 && (
-            <div className="flex justify-center py-4">
-              <div
-                className="
-                  w-1
-                  h-12
-                  bg-slate-300
-                  rounded-full
-                "
-              />
+            <div className="
+              flex
+              justify-center
+              py-3
+              sm:py-4
+            ">
+              <div className="
+                w-1
+                h-8
+                sm:h-12
+                bg-slate-300
+                rounded-full
+              " />
             </div>
           )}
-
         </div>
       ))}
+    </div>
+  );
+}
 
+function InfoItem({
+  label,
+  value,
+  mono = false,
+}: {
+  label: string;
+  value: string | number;
+  mono?: boolean;
+}) {
+  return (
+    <div>
+      <p className="
+        text-xs
+        text-slate-500
+        mb-1
+      ">
+        {label}
+      </p>
+
+      <p
+        className={
+          mono
+            ? "font-mono text-xs break-all"
+            : "font-medium text-sm"
+        }
+      >
+        {value}
+      </p>
     </div>
   );
 }

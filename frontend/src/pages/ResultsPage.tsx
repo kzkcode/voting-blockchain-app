@@ -1,235 +1,122 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-
 import ResultsChart, {
   type ResultItem,
 } from "../components/ResultsChart";
 
-
 export default function ResultsPage() {
+  const [results, setResults] = useState<ResultItem[]>([]);
 
-  const [results, setResults] =
-    useState<ResultItem[]>([]);
-
-
-  const BACKEND_URL =
-    import.meta.env.VITE_BACKEND_URL;
-
-
+  const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
   useEffect(() => {
-
     const fetchResults = async () => {
-
       const res = await fetch(
         `${BACKEND_URL}/chain/results`
       );
 
       const json = await res.json();
 
-
       const formatted: ResultItem[] =
-        Object.entries(json).map(
-          ([name, votes]) => ({
-            name,
-            votes: Number(votes),
-          })
-        );
-
+        Object.entries(json).map(([name, votes]) => ({
+          name,
+          votes: Number(votes),
+        }));
 
       setResults(formatted);
-
     };
 
-
     fetchResults();
-
   }, [BACKEND_URL]);
 
+  const totalVotes = useMemo(
+    () =>
+      results.reduce(
+        (sum, item) => sum + item.votes,
+        0
+      ),
+    [results]
+  );
 
+  const winner = useMemo(
+    () =>
+      [...results].sort(
+        (a, b) => b.votes - a.votes
+      )[0],
+    [results]
+  );
 
-
-  const totalVotes = useMemo(() => {
-
-    return results.reduce(
-      (sum, item) =>
-        sum + item.votes,
-      0
-    );
-
-  }, [results]);
-
-
-
-
-  const winner = useMemo(() => {
-
-    return [...results].sort(
-      (a,b)=>
-        b.votes - a.votes
-    )[0];
-
-  }, [results]);
-
-
-
-
-  const sortedResults = useMemo(() => {
-
-    return [...results].sort(
-      (a,b)=>
-        b.votes - a.votes
-    );
-
-  }, [results]);
-
-
-
+  const sortedResults = useMemo(
+    () =>
+      [...results].sort(
+        (a, b) => b.votes - a.votes
+      ),
+    [results]
+  );
 
   return (
-
-    <div
-      className="
-        w-full
-        space-y-6
-        sm:space-y-8
-      "
-    >
-
-
+    <div className="w-full space-y-5 sm:space-y-8 pb-24">
 
       {/* Header */}
-
       <div>
-
-        <h1
-          className="
-            text-2xl
-            sm:text-4xl
-            font-bold
-            tracking-tight
-          "
-        >
+        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight">
           Voting Results
         </h1>
 
-
-        <p
-          className="
-            mt-3
-            text-sm
-            sm:text-base
-            text-slate-500
-            leading-6
-          "
-        >
-          Real-time analytics powered by a
-          custom blockchain implementation.
+        <p className="mt-2 text-sm sm:text-base text-slate-500 leading-6">
+          Real-time analytics powered by a custom blockchain implementation.
         </p>
-
       </div>
-
-
-
-
-
-      {/* Stats */}
-
-      <div
-        className="
-          grid
-          grid-cols-1
-          sm:grid-cols-3
-          gap-4
-        "
-      >
-
-        <StatCard
-          title="Total Votes"
-          value={totalVotes}
-        />
-
-
-        <StatCard
-          title="Leading Language"
-          value={winner?.name ?? "-"}
-        />
-
-
-        <StatCard
-          title="Candidates"
-          value={results.length}
-        />
-
-      </div>
-
-
-
-
 
       {/* Chart */}
-
       <div
         className="
           bg-white
-          rounded-3xl
+          rounded-2xl
+          sm:rounded-3xl
           border
           border-slate-200
           shadow-sm
-          p-4
+          p-3
           sm:p-6
           overflow-x-auto
         "
       >
-
-        <ResultsChart
-          data={results}
-        />
-
+        <ResultsChart data={results} />
       </div>
 
-
-
-
+      {/* Stats */}
+      <div className="grid grid-cols-3 gap-2 sm:gap-4">
+        <StatCard title="Total" value={totalVotes} />
+        <StatCard
+          title="Leader"
+          value={winner?.name ?? "-"}
+        />
+        <StatCard
+          title="Candidates"
+          value={results.length}
+        />
+      </div>
 
       {/* Ranking */}
-
       <div
         className="
           bg-white
-          rounded-3xl
+          rounded-2xl
+          sm:rounded-3xl
           border
           border-slate-200
           shadow-sm
           p-4
           sm:p-6
-          lg:p-8
         "
       >
-
-
-        <h2
-          className="
-            text-xl
-            sm:text-2xl
-            font-bold
-            mb-5
-          "
-        >
+        <h2 className="text-lg sm:text-2xl font-bold mb-4">
           Language Ranking
         </h2>
 
-
-
-        <div
-          className="
-            space-y-3
-          "
-        >
-
-          {sortedResults.map(
-            (item,index)=>(
-
+        <div className="space-y-3">
+          {sortedResults.map((item, index) => (
             <div
               key={item.name}
               className="
@@ -241,27 +128,12 @@ export default function ResultsPage() {
                 sm:p-4
                 rounded-2xl
                 bg-slate-50
-                hover:bg-slate-100
-                transition
               "
             >
-
-
-
-              <div
-                className="
-                  flex
-                  items-center
-                  gap-3
-                  min-w-0
-                "
-              >
-
-
+              <div className="flex items-center gap-3 min-w-0">
                 <span
                   className="
                     w-6
-                    sm:w-8
                     text-center
                     text-slate-400
                     font-semibold
@@ -269,8 +141,6 @@ export default function ResultsPage() {
                 >
                   {index + 1}
                 </span>
-
-
 
                 <span
                   className="
@@ -282,13 +152,7 @@ export default function ResultsPage() {
                 >
                   {item.name}
                 </span>
-
-
               </div>
-
-
-
-
 
               <span
                 className="
@@ -298,29 +162,14 @@ export default function ResultsPage() {
                   whitespace-nowrap
                 "
               >
-                {item.votes} votes
+                {item.votes}
               </span>
-
-
-
             </div>
-
           ))}
-
-
         </div>
-
-
       </div>
 
-
-
-
-
-
-
-      {/* Navigation Buttons */}
-
+      {/* Navigation */}
       <div
         className="
           flex
@@ -332,7 +181,6 @@ export default function ResultsPage() {
           mx-auto
         "
       >
-
         <Link
           to="/"
           className="
@@ -349,14 +197,11 @@ export default function ResultsPage() {
             text-sm
             sm:text-base
             font-semibold
-            hover:bg-blue-700
-            transition
             shadow-sm
           "
         >
           Back to Voting
         </Link>
-
 
         <Link
           to="/blockchain"
@@ -374,66 +219,52 @@ export default function ResultsPage() {
             text-sm
             sm:text-base
             font-semibold
-            hover:bg-emerald-700
-            transition
             shadow-sm
           "
         >
           Blockchain Explorer
         </Link>
-
       </div>
 
-
-
-
     </div>
-
   );
-
 }
-
-
-
-
 
 function StatCard({
   title,
   value,
-}:{
-  title:string;
-  value:string|number;
+}: {
+  title: string;
+  value: string | number;
 }) {
-
-
   return (
-
     <div
       className="
         bg-white
-        rounded-3xl
+        rounded-xl
+        sm:rounded-3xl
         border
         border-slate-200
         shadow-sm
-        p-5
+        p-3
         sm:p-6
       "
     >
-
       <p
         className="
-          text-sm
+          text-xs
+          sm:text-sm
           text-slate-500
+          truncate
         "
       >
         {title}
       </p>
 
-
       <h2
         className="
-          mt-2
-          text-2xl
+          mt-1
+          text-lg
           sm:text-4xl
           font-bold
           truncate
@@ -441,10 +272,6 @@ function StatCard({
       >
         {value}
       </h2>
-
-
     </div>
-
   );
-
 }

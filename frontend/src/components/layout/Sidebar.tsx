@@ -37,7 +37,10 @@ export const Sidebar = () => {
         md:flex
 
         w-64
-        min-h-screen
+        h-screen
+        sticky
+        top-0
+
         bg-slate-900
         text-white
         flex-col
