@@ -1,61 +1,159 @@
-import time, json, os
-from .block import Block
+import time
 
-DATA_FILE = "storage/blockchain.json"
+from sqlalchemy.orm import Session
+
+from .block import Block as BlockObject
+
+from app.models.block import Block
+from app.models.vote import Vote
 
 
 class Blockchain:
+
     def __init__(self):
-        self.chain = []
-        self.voted_public_keys = set()
-        self.load()
+        pass
 
-    def create_genesis_block(self):
-        return Block(0, "0", int(time.time()), votes=[])
+    def create_genesis_block(self, db: Session):
+        timestamp = int(time.time())
 
-    def get_latest_block(self):
-        return self.chain[-1]
-
-    def add_block(self, votes):
-        for v in votes:
-            if v['voter'] in self.voted_public_keys:
-                raise ValueError(f"Public key {v['voter']} has already voted")
-
-        prev_block = self.get_latest_block()
-        new_block = Block(
-            index=prev_block.index + 1,
-            previous_hash=prev_block.hash,
-            timestamp=int(time.time()),
-            votes=votes
+        genesis_object = BlockObject(
+            0,
+            "0",
+            timestamp,
+            [],
         )
-        self.chain.append(new_block)
 
-        for v in votes:
-            self.voted_public_keys.add(v['voter'])
+        genesis = Block(
+            index=0,
+            previous_hash="0",
+            timestamp=timestamp,
+            nonce=0,
+            hash=genesis_object.hash,
+        )
 
-        self.save()
+        db.add(genesis)
+        db.commit()
+        db.refresh(genesis)
+
+        return genesis
+
+    def get_latest_block(self, db: Session):
+        block = (
+            db.query(Block)
+            .order_by(Block.index.desc())
+            .first()
+        )
+
+        if not block:
+            block = self.create_genesis_block(db)
+
+        return block
+
+    def add_block(
+        self,
+        votes,
+        db: Session,
+    ):
+        print("ADD_BLOCK START")
+        print(votes)
+        
+        previous_block = self.get_latest_block(db)
+
+        block_votes = [
+            {
+                "user_id": vote["user_id"],
+                "voter_public_key": vote["voter_public_key"],
+                "vote_data": vote["vote_data"],
+                "signature": vote["signature"],
+            }
+            for vote in votes
+        ]
+
+        block_object = BlockObject(
+            index=previous_block.index + 1,
+            previous_hash=previous_block.hash,
+            timestamp=int(time.time()),
+            votes=block_votes,
+        )
+
+        new_block = Block(
+            index=block_object.index,
+            previous_hash=block_object.previous_hash,
+            timestamp=block_object.timestamp,
+            nonce=block_object.nonce,
+            hash=block_object.hash,
+        )
+
+        db.add(new_block)
+        db.commit()
+        db.refresh(new_block)
+
+        for vote in votes:
+            vote_record = Vote(
+                user_id=vote["user_id"],
+                block_id=new_block.id,
+                vote_data=vote["vote_data"],
+                voter_public_key=vote["voter_public_key"],
+                signature=vote["signature"],
+            )
+
+            db.add(vote_record)
+
+        db.commit()
+
         return new_block
 
-    def has_voted(self, public_key: str) -> bool:
-        return public_key in self.voted_public_keys
+    def get_chain(self, db: Session):
 
-    def save(self):
-        data = {
-            "chain": [b.to_dict() for b in self.chain],
-            "voted_public_keys": list(self.voted_public_keys)
-        }
-        os.makedirs("storage", exist_ok=True)
-        with open(DATA_FILE, "w") as f:
-            json.dump(data, f, indent=4)
+        blocks = (
+            db.query(Block)
+            .order_by(Block.index)
+            .all()
+        )
 
-    def load(self):
-        if os.path.exists(DATA_FILE):
-            with open(DATA_FILE, "r") as f:
-                data = json.load(f)
-                self.chain = [Block.from_dict(b) for b in data.get("chain", [])]
-                self.voted_public_keys = set(data.get("voted_public_keys", []))
-        else:
-            genesis = self.create_genesis_block()
-            self.chain = [genesis]
-            self.voted_public_keys = set()
-            self.save()
+        chain = []
+
+        for block in blocks:
+
+            votes = (
+                db.query(Vote)
+                .filter(
+                    Vote.block_id == block.id
+                )
+                .all()
+            )
+
+            chain.append(
+                {
+                    "index": block.index,
+                    "previous_hash": block.previous_hash,
+                    "timestamp": block.timestamp,
+                    "nonce": block.nonce,
+                    "hash": block.hash,
+                    "votes": [
+                        {
+                            "voter": vote.voter_public_key,
+                            "vote": vote.vote_data,
+                            "signature": vote.signature,
+                        }
+                        for vote in votes
+                    ],
+                }
+            )
+
+        return chain
+
+    def has_voted(
+        self,
+        public_key: str,
+        db: Session,
+    ):
+        vote = (
+            db.query(Vote)
+            .filter(
+                Vote.voter_public_key == public_key
+            )
+            .first()
+        )
+
+        return vote is not None

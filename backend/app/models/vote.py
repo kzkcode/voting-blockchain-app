@@ -22,7 +22,16 @@ class Vote(Base):
         ForeignKey("users.id")
     )
 
+    block_id: Mapped[int] = mapped_column(
+        ForeignKey("blocks.id"),
+        nullable=True,
+    )
+
     vote_data: Mapped[str] = mapped_column(
+        String
+    )
+
+    voter_public_key: Mapped[str] = mapped_column(
         String
     )
 

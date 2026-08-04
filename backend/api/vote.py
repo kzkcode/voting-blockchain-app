@@ -47,11 +47,13 @@ def submit_vote(
         blockchain.add_block(
             [
                 {
-                    "voter": vote.voter_public_key,
-                    "vote": vote.vote_data,
+                    "user_id": current_user.id,
+                    "vote_data": vote.vote_data,
+                    "voter_public_key": vote.voter_public_key,
                     "signature": vote.signature,
                 }
-            ]
+            ],
+            db
         )
     except ValueError as e:
         raise HTTPException(

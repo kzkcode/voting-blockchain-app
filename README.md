@@ -53,13 +53,13 @@ Duplicate voting is prevented on the server side using authenticated user accoun
 
 ## Blockchain Storage
 
-Validated votes are stored in a custom blockchain.
+Validated votes are stored in a PostgreSQL-backed custom blockchain implementation.
 
 - Block-based vote storage
 - SHA-256 hash linking
-- Immutable vote history
-- Persistent blockchain storage
-- Chain validation
+- Vote history management
+- PostgreSQL-backed blockchain persistence
+- Immutable block records
 
 ## Results Dashboard
 
@@ -146,14 +146,13 @@ npm run dev
 3. The frontend generates an ECDSA key pair and signs the selected vote.
 4. FastAPI verifies both the JWT and the digital signature.
 5. The server enforces one vote per authenticated user.
-6. Valid votes are stored in the blockchain.
+6. Valid votes are stored as blockchain records in PostgreSQL.
 7. Users can inspect votes through the Blockchain Explorer and Results Dashboard.
 
 # Future Improvements
 
-- PostgreSQL-based vote history management
-- Store vote records alongside the blockchain
 - Refresh token authentication
 - Unit tests
 - Improved error handling
 - Enhanced vote analytics
+- Advanced blockchain validation
