@@ -1,26 +1,29 @@
 # BlockVote
 
-A full-stack blockchain voting application demonstrating secure digital voting through authenticated users, cryptographic signatures, immutable blockchain storage, and transparent vote inspection.
+🔗 Live Demo: 
+https://voting-blockchain-app.vercel.app
 
-Built with **React, TypeScript, FastAPI, PostgreSQL, Docker, and a custom blockchain implementation**, the project combines modern authentication and blockchain technology to build a transparent electronic voting system.
+A full-stack blockchain voting application built with React, TypeScript, FastAPI, PostgreSQL, and a custom blockchain implementation.
+
+It combines Google OAuth, JWT authentication, ECDSA digital signatures, server-side one-vote enforcement, and SHA-256 hash-linked storage to provide a secure and transparent digital voting system.
 
 # Screenshots
 
 ## Vote
 
-<img src="./screenshots/vote.png" width="600">
+<img src="./screenshots/vote.png" width="400">
 
 ## Results
 
-<img src="./screenshots/results.png" width="600">
+<img src="./screenshots/results.png" width="400">
 
 ## Blockchain Explorer
 
-<img src="./screenshots/blockchain.png" width="600">
+<img src="./screenshots/blockchain.png" width="400">
 
 ## About
 
-<img src="./screenshots/about.png" width="600">
+<img src="./screenshots/about.png" width="400">
 
 # Features
 
