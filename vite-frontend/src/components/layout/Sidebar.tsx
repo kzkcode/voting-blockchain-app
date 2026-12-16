@@ -1,7 +1,4 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { NavLink } from "react-router-dom";
 import {
   Vote,
   BarChart3,
@@ -10,24 +7,40 @@ import {
 } from "lucide-react";
 
 const menuItems = [
-  { title: "Vote", path: "/", icon: Vote },
-  { title: "Results", path: "/results", icon: BarChart3 },
-  { title: "Blockchain", path: "/blockchain", icon: Blocks },
-  { title: "About", path: "/about", icon: Info },
+  {
+    title: "Vote",
+    path: "/",
+    icon: Vote,
+  },
+  {
+    title: "Results",
+    path: "/results",
+    icon: BarChart3,
+  },
+  {
+    title: "Blockchain",
+    path: "/blockchain",
+    icon: Blocks,
+  },
+  {
+    title: "About",
+    path: "/about",
+    icon: Info,
+  },
 ];
 
 export const Sidebar = () => {
-  const pathname = usePathname();
-
   return (
     <aside
       className="
         hidden
         md:flex
+
         w-64
         h-screen
         sticky
         top-0
+
         bg-slate-900
         text-white
         flex-col
@@ -51,13 +64,13 @@ export const Sidebar = () => {
       <nav className="flex-1 p-4 space-y-2">
         {menuItems.map((item) => {
           const Icon = item.icon;
-          const isActive = pathname === item.path;
 
           return (
-            <Link
+            <NavLink
               key={item.path}
-              href={item.path}
-              className={`
+              to={item.path}
+              className={({ isActive }) =>
+                `
                 flex
                 items-center
                 gap-3
@@ -65,18 +78,21 @@ export const Sidebar = () => {
                 py-3
                 rounded-2xl
                 transition-all
+
                 ${
                   isActive
                     ? "bg-blue-600 text-white shadow-lg"
                     : "text-slate-300 hover:bg-slate-800 hover:text-white"
                 }
-              `}
+                `
+              }
             >
               <Icon size={20} />
+
               <span className="font-medium">
                 {item.title}
               </span>
-            </Link>
+            </NavLink>
           );
         })}
       </nav>

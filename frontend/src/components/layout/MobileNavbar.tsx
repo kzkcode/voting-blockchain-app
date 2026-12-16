@@ -1,4 +1,7 @@
-import { NavLink } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Vote,
   BarChart3,
@@ -7,29 +10,15 @@ import {
 } from "lucide-react";
 
 const menuItems = [
-  {
-    title: "Vote",
-    path: "/",
-    icon: Vote,
-  },
-  {
-    title: "Results",
-    path: "/results",
-    icon: BarChart3,
-  },
-  {
-    title: "Blockchain",
-    path: "/blockchain",
-    icon: Blocks,
-  },
-  {
-    title: "About",
-    path: "/about",
-    icon: Info,
-  },
+  { title: "Vote", path: "/", icon: Vote },
+  { title: "Results", path: "/results", icon: BarChart3 },
+  { title: "Blockchain", path: "/blockchain", icon: Blocks },
+  { title: "About", path: "/about", icon: Info },
 ];
 
 export const MobileNavbar = () => {
+  const pathname = usePathname();
+
   return (
     <nav
       className="
@@ -45,43 +34,32 @@ export const MobileNavbar = () => {
         border-slate-700
       "
     >
-      <div
-        className="
-          grid
-          grid-cols-4
-          h-16
-        "
-      >
+      <div className="grid grid-cols-4 h-16">
         {menuItems.map((item) => {
           const Icon = item.icon;
+          const isActive = pathname === item.path;
 
           return (
-            <NavLink
+            <Link
               key={item.path}
-              to={item.path}
-              className={({ isActive }) =>
-                `
+              href={item.path}
+              className={`
                 flex
                 flex-col
                 items-center
                 justify-center
                 gap-1
                 text-xs
-
                 ${
                   isActive
                     ? "text-blue-400"
                     : "text-slate-400"
                 }
-                `
-              }
+              `}
             >
               <Icon size={20} />
-
-              <span>
-                {item.title}
-              </span>
-            </NavLink>
+              <span>{item.title}</span>
+            </Link>
           );
         })}
       </div>

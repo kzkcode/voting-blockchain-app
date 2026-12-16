@@ -8,23 +8,14 @@ type Props = {
 
 export const MainLayout = ({ children }: Props) => {
   return (
-    <div
-      className="
-        min-h-screen
-        bg-slate-100
-        flex
-      "
-    >
-
+    <div className="min-h-screen bg-slate-100 flex">
       {/* PC Sidebar */}
       <div className="hidden md:block">
         <Sidebar />
       </div>
 
-
       {/* Mobile Bottom Navigation */}
       <MobileNavbar />
-
 
       {/* Main Content */}
       <main
@@ -41,7 +32,6 @@ export const MainLayout = ({ children }: Props) => {
           {children}
         </div>
       </main>
-
     </div>
   );
 };
