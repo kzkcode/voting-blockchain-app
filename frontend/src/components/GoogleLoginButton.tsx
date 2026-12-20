@@ -1,15 +1,20 @@
+"use client";
+
 import { GoogleLogin } from "@react-oauth/google";
 
 export default function GoogleLoginButton() {
   return (
     <GoogleLogin
       onSuccess={async (credentialResponse) => {
-        console.log("Google Login Success");
-        console.log(credentialResponse);
+        try {
+          const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
 
-        const response = await fetch(
-          `${import.meta.env.VITE_BACKEND_URL}/auth/google`,
-          {
+          if (!backendUrl || !credentialResponse.credential) {
+            console.error("Backend URL or Google credential is missing.");
+            return;
+          }
+
+          const response = await fetch(`${backendUrl}/auth/google`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -17,22 +22,26 @@ export default function GoogleLoginButton() {
             body: JSON.stringify({
               credential: credentialResponse.credential,
             }),
+          });
+
+          if (!response.ok) {
+            throw new Error(`Google authentication failed: ${response.status}`);
           }
-        );
 
-        const data = await response.json();
+          const data = await response.json();
 
-        // JWTを保存
-        localStorage.setItem(
-          "access_token",
-          data.access_token
-        );
+          if (!data.access_token) {
+            throw new Error("Access token was not returned by the backend.");
+          }
 
-        console.log("JWT Saved");
-        console.log(data);
+          localStorage.setItem("access_token", data.access_token);
+          console.log("Google login successful. Access token saved.");
+        } catch (error) {
+          console.error("Google login failed:", error);
+        }
       }}
       onError={() => {
-        console.log("Google Login Failed");
+        console.error("Google Login Failed");
       }}
     />
   );

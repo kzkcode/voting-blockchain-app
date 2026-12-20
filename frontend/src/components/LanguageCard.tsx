@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 type Props = {
   name: string;
   icon: string;
@@ -15,71 +17,37 @@ export const LanguageCard = ({
 }: Props) => {
   return (
     <button
+      type="button"
       onClick={onClick}
       disabled={disabled}
       className={`
-        flex
-        flex-col
-        items-center
-        justify-center
-        p-2
-        sm:p-3
-        md:p-5
-        rounded-2xl
-        border
-        transition-all
-        shadow-sm
-        min-h-[72px]
-        sm:min-h-[85px]
-        md:min-h-[120px]
-
+        flex flex-col items-center justify-center
+        p-2 sm:p-3 md:p-5
+        rounded-2xl border transition-all shadow-sm
+        min-h-[72px] sm:min-h-[85px] md:min-h-[120px]
         ${
           selected
-            ? `
-              border-blue-500
-              bg-blue-50
-              scale-105
-            `
-            : `
-              border-gray-200
-              bg-white
-              hover:shadow-md
-              hover:border-blue-300
-            `
+            ? "border-blue-500 bg-blue-50 scale-105"
+            : "border-gray-200 bg-white hover:shadow-md hover:border-blue-300"
         }
-
-        ${
-          disabled
-            ? "opacity-50 cursor-not-allowed"
-            : ""
-        }
+        ${disabled ? "opacity-50 cursor-not-allowed" : ""}
       `}
     >
-      <img
+      <Image
         src={icon}
         alt={name}
+        width={48}
+        height={48}
         className="
-          w-7
-          h-7
-          sm:w-8
-          sm:h-8
-          md:w-12
-          md:h-12
-          object-contain
-          mb-1
-          sm:mb-2
-          md:mb-3
+            w-7 h-7 sm:w-8 sm:h-8 md:w-12 md:h-12
+            object-contain mb-1 sm:mb-2 md:mb-3
         "
       />
 
       <span
         className="
-          text-[11px]
-          sm:text-xs
-          md:text-sm
-          font-medium
-          text-center
-          leading-tight
+          text-[11px] sm:text-xs md:text-sm
+          font-medium text-center leading-tight
         "
       >
         {name}
