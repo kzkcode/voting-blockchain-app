@@ -1,9 +1,9 @@
 # BlockVote
 
 🔗 Live Demo: 
-https://voting-blockchain-app.vercel.app
+https://voting-blockchain-nextjs.vercel.app
 
-A full-stack blockchain voting application built with React, TypeScript, FastAPI, PostgreSQL, and a custom blockchain implementation.
+A full-stack blockchain voting application built with Next.js, React, TypeScript, FastAPI, PostgreSQL, and a custom blockchain implementation.
 
 It combines Google OAuth, JWT authentication, ECDSA digital signatures, server-side one-vote enforcement, and SHA-256 hash-linked storage to provide a secure and transparent digital voting system.
 
@@ -91,9 +91,9 @@ Provides an overview of the project architecture and technology stack.
 
 ## Frontend
 
+- Next.js
 - React
 - TypeScript
-- Vite
 - Tailwind CSS
 
 ## Backend
@@ -122,10 +122,8 @@ Provides an overview of the project architecture and technology stack.
 ## Install Dependencies
 
 ```bash
-npm install
-
 cd frontend
-npm install
+npm ci
 ```
 
 ## Run Backend
